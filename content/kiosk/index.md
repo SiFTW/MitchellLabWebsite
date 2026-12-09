@@ -1410,12 +1410,15 @@ summary: "Widescreen telemetry HUD for Mitchell Lab cluster compute."
     refreshAll();
     updateCloudSync();
     updateNodeBackups();
-    updateTelemetry();
 
-    setInterval(updateTelemetry, 3000);
+    setInterval(refreshAll, 3000);
     setInterval(updateCloudSync, 20000);
     setInterval(updateNodeBackups, 20000);
   }
 
-  window.addEventListener("DOMContentLoaded", initKiosk);
+  if (document.readyState === "loading") {
+    window.addEventListener("DOMContentLoaded", initKiosk);
+  } else {
+    initKiosk();
+  }
 </script>
